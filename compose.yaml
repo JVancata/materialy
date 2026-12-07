@@ -69,5 +69,12 @@ services:
     ports:
       - "3009:3000"
 
+  ctf-4:
+    build: apps/ctf-4
+    environment:
+      CTF_4_FLAG: $CTF_4_FLAG
+    ports:
+      - "3010:3000"
+
 volumes:
   steam-stickers-cache:

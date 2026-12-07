@@ -1,0 +1,21 @@
+{
+  "name": "ctf-4",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --experimental-strip-types --env-file=.env index.ts",
+    "docker:build": "docker build -t ctf-4 .",
+    "docker:run": "docker run -p 3000:3000 ctf-4"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@picocss/pico": "^2.1.1",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.2"
+  }
+}

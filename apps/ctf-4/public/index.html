@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CTF-4 | Školní blog</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./pico.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <header class="container">
+      <nav>
+        <ul>
+          <li><strong>📓 Školní blog</strong></li>
+        </ul>
+        <ul id="user" hidden>
+          <li>Přihlášen*a jako <strong id="user-name"></strong></li>
+          <li><button id="logout" type="button" class="outline small">Odhlásit se</button></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container">
+      <article class="task">
+        <h1>CTF-4</h1>
+        <p>
+          Na tomhle blogu může každý upravovat jenom svoje vlastní články. Přesto zkus upravit některý z článků,
+          které napsal <strong>Admin</strong>, a získej 🚩.
+        </p>
+      </article>
+
+      <section id="register" hidden>
+        <h2>Registrace</h2>
+        <p>
+          Psát články můžou jen registrovaní. Stačí ti přezdívka, heslo nepotřebuješ. Blog je společný, takže tvoje
+          články uvidí i ostatní. Účty i články po 12 hodinách zmizí.
+        </p>
+        <form id="register-form">
+          <label>
+            Přezdívka
+            <input name="nickname" maxlength="30" autocomplete="off" required />
+          </label>
+          <button type="submit">Zaregistrovat se</button>
+        </form>
+      </section>
+
+      <section id="write" hidden>
+        <h2 id="write-heading">Napsat článek</h2>
+        <form id="post-form">
+          <label>
+            Nadpis
+            <input name="title" maxlength="100" autocomplete="off" required />
+          </label>
+          <label>
+            Text
+            <textarea name="content" maxlength="1000" rows="4" required></textarea>
+          </label>
+          <button id="submit" type="submit">Publikovat</button>
+          <button id="cancel" type="button" class="outline small" hidden>Zrušit úpravy</button>
+        </form>
+      </section>
+
+      <p id="message" role="status"></p>
+
+      <section>
+        <h2>Články</h2>
+        <div id="posts"></div>
+      </section>
+    </main>
+
+    <footer class="container disclaimer">
+      <small>
+        🤖 Tento web kompletně vygenerovala umělá inteligence, do kódu nezasáhl žádný člověk. Slouží pouze ke
+        vzdělávacím účelům.
+      </small>
+    </footer>
+
+    <template id="post-template">
+      <article>
+        <header>
+          <div>
+            <h3 class="post-title"></h3>
+            <small>
+              <span class="post-author"></span> · <time class="post-date"></time>
+              <span class="post-edited" hidden>· upraveno <time></time></span>
+            </small>
+          </div>
+          <button type="button" class="post-edit outline small">Upravit</button>
+        </header>
+        <p class="post-content"></p>
+        <footer class="post-flag" hidden>✅ Výborně! 🚩 <code></code></footer>
+      </article>
+    </template>
+  </body>
+</html>
