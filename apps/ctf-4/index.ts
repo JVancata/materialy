@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import type { ErrorRequestHandler, Request, RequestHandler } from 'express';
 
-type User = { id: number; name: string; role: 'admin' | 'user' };
+type User = { id: number; name: string; role: 'admin' | 'user' }
 type Post = {
     id: number;
     title: string;
