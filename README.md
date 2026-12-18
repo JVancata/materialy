@@ -17,5 +17,5 @@ or run it manually via
 
 
 
-## Docker on server
-`docker compose build && docker compose up --detach`
+# Deploy
+Every push to `main` deploys to materialy.jakub.dev through GitHub Actions (`.github/workflows/deploy.yml`).
